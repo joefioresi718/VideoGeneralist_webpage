@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="VideoGeneralist uses a coding agent and a single visual query interface to reason across videos.">
+  <title>VideoGeneralist: Coding Agents Are Strong Video Reasoners</title>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <style>
+    body { font-family: "Noto Sans", system-ui, sans-serif; color: #263244; }
+    .hero-body { padding: clamp(2.5rem, 7vw, 5rem) 1.5rem 2.5rem; }
+    .publication-title { color: #182a43; font-size: clamp(2rem, 5.5vw, 3.25rem); }
+    .publication-title span { display: block; color: #235c9c; }
+    .section { padding: 2.5rem 1.5rem; }
+    .band { background: #f2f6fb; }
+    .publication-authors + .publication-authors { margin-top: .5rem; }
+    .buttons { margin-top: 1.5rem; }
+    figure { margin: 1.5rem 0 0; }
+    figure img, video { display: block; width: 100%; height: auto; }
+    figure img { background: #fff; border: 1px solid #d8e2ee; border-radius: .5rem; }
+    .teaser-figure { max-width: 44rem; margin: 2rem auto 0; text-align: left; }
+    .teaser-figure .paper-image { max-width: 27rem; margin-inline: auto; }
+    .teaser-figure img { border: 0; }
+    .learning-figure img { max-width: 30rem; margin-inline: auto; }
+    .generations-figure { max-width: 34rem; margin-inline: auto; }
+    .section p + p { margin-top: 1rem; }
+    video { margin-top: .75rem; }
+    figcaption { margin-top: .75rem; }
+    video { background: #111; border-radius: .5rem; }
+    .paper-image { display: block; }
+    .footer { padding: 1.75rem 1.5rem; }
+  </style>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title"><span>VideoGeneralist:</span> Coding Agents Are Strong Video Reasoners</h1>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><a href="https://joefioresi718.github.io/">Joseph Fioresi</a><sup>1*</sup>,</span>
+          <span class="author-block"><a href="https://fabiancaba.com/">Fabian Caba Heilbron</a><sup>2</sup>,</span>
+          <span class="author-block"><a href="https://shwetharam0407.github.io/">Shwetha Ram</a><sup>2</sup>,</span>
+          <span class="author-block"><a href="https://scholar.google.com/citations?user=p8gsO3gAAAAJ&amp;hl=en&amp;oi=ao">Mubarak Shah</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://github.com/pankajnathani">Pankaj Nathani</a><sup>2</sup></span>
+        </div>
+
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><sup>1</sup> University of Central Florida</span>
+          <br>
+          <span class="author-block"><sup>2</sup> Adobe Research</span>
+        </div>
+        <p class="mt-2"><sup>*</sup> Majority of work done as an intern at Adobe Research</p>
+        <div class="buttons is-centered">
+          <a class="button is-dark is-rounded" href="static/pdfs/paper.pdf">
+            <span class="icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+            <span>Paper</span>
+          </a>
+          <button class="button is-dark is-rounded" type="button" disabled>
+            <span class="icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span>
+            <span>arXiv (coming soon)</span>
+          </button>
+          <a class="button is-dark is-rounded" href="#demo">
+            <span class="icon" aria-hidden="true"><i class="fas fa-play"></i></span>
+            <span>Video</span>
+          </a>
+        </div>
+        <figure class="teaser-figure">
+          <a class="paper-image" href="static/images/benchmark-radar.png">
+            <img src="static/images/benchmark-radar.png" width="709" height="783" alt="Radar plot comparing VideoGeneralist, LensWalk, VideoARM, and single-pass VLM across six video understanding metrics.">
+          </a>
+          <figcaption><strong>Coding agents are strong video reasoners.</strong> VideoGeneralist connects a coding agent to a video vision–language model (VLM) through a single query command. All agentic methods use Claude Opus 4.8 and Gemini 3.6 Flash, and the single-pass baseline uses the same VLM directly. VideoGeneralist leads across all six metrics for cross-video reasoning, long-video understanding, and action localization. The blue labels show its scores and gains over LensWalk (pp means percentage points). Each axis uses its own range.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section band" aria-labelledby="abstract">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="abstract">Abstract</h2>
+        <p>Answering questions about long recordings or multiple related videos requires finding and relating a small fraction of their visual content. Which moments matter can depend on earlier observations, making visual inspection an iterative part of reasoning. Agentic video methods support this process, but rely on specialized tools, memory structures, and search procedures designed for the settings they target. We demonstrate that coding agents, designed for open-ended, multi-step problem solving in a terminal, are strong video reasoners without specialized design. We present VideoGeneralist, which adapts a minimally configured coding agent to video understanding, allowing it to compose visual reasoning procedures through a vision–language model (VLM) query interface rather than a hand-designed visual toolset. For each query, the agent selects the videos, temporal windows, and frame rate, then uses the response to decide what to inspect next. Its initial instructions describe only this interface, without prescribing reasoning strategies. Across cross-video reasoning, long-video understanding, and temporal action localization, VideoGeneralist matches or exceeds hand-designed agentic frameworks that use the same backbones. VideoGeneralist can also improve from experience: a separate proposer agent refines reusable instructions, or <em>skills</em>, from execution traces and task feedback while all model parameters remain frozen. With learned skills, VideoGeneralist achieves 65.6% accuracy on CrossVid, surpassing the prior best method by 2.7 percentage points. We also demonstrate cross-dataset skill transfer, with skills evolved on one dataset improving performance on other benchmarks.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="motivation">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="motivation">Motivation</h2>
+        <p>Suppose two cooks are filmed separately and you want to know whether both add salt. You might skim each recording, then replay a few seconds around a likely moment. What you see first determines where you look next. A vision–language model (VLM) answering in a single pass samples frames before it knows where the evidence is, so it can miss a brief but decisive action. Existing video agents address this with hand-designed search tools, memory structures, or reasoning procedures. General-purpose coding agents already break open-ended problems into steps, track what they learn, and decide what to check next. Can they use those abilities to reason over video without a hand-designed video framework or prescribed reasoning strategy?</p>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="overview">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="overview">How VideoGeneralist works</h2>
+        <p>VideoGeneralist adds a single VLM query command to a general-purpose coding agent. The agent chooses the video, time window, frame rate, and question for each call. The VLM returns a text observation, which the agent uses to decide whether to skim another clip, revisit a moment at a higher frame rate, or answer.</p>
+        <p>The initial instructions explain how to call the command. The agent decides how to search, compare, and verify observations as it works through each question.</p>
+        <figure>
+          <img src="static/images/videogeneralist_inference.png" alt="A coding agent chooses video segments, queries a vision–language model, and combines the returned observations to answer a cross-video question.">
+          <figcaption><strong>Video question answering with VideoGeneralist.</strong> Given a question and a set of videos, the solver reads relevant skills and selects the prompt, input videos, time window, and sampling settings for each VLM query. In the CrossVid example, the fourth query samples view B from 4 to 8 seconds at 4 fps to count large trucks around the time vehicle A<sub>1</sub> leaves view A. Each query returns a text observation. The solver uses the accumulated observations to decide what to inspect next or whether to return its answer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="method">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="method">Learning from experience</h2>
+        <p>Because the initial skill library 𝒮<sub>0</sub> prescribes no strategies and each question begins with a fresh context, strategies that succeed on one question are unavailable for the next. A separate proposer agent reviews execution traces and task feedback to turn successful strategies into reusable skills. One learned skill asks the VLM for an open description of an action before checking whether it matches the question. Validation results determine which skill library to keep, while the model parameters stay frozen.</p>
+        <figure class="learning-figure">
+          <img src="static/images/learning_from_experience.png" loading="lazy" alt="The solver produces execution traces, the proposer uses them to revise skills, and validation scores guide which skill library to retain.">
+          <figcaption><strong>Learning from experience.</strong> In each generation, the solver uses the current skill library to answer a batch of training questions. The proposer uses the resulting traces, task feedback, and revision history to produce a candidate library. The validation gate evaluates the candidate and selects the library for the next batch. The bottom panel shows three of the eight skills in the best retained CrossVid library.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="results">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="results">Coding agents match or outperform specialized video agents</h2>
+        <p>With matched backbones and only the VLM interface instructions, VideoGeneralist matches or exceeds VideoARM and LensWalk on every benchmark in the comparison. On PerceptionTest, it reaches <strong>28.2 mAP</strong> with the interface alone, compared with LensWalk’s 21.4. The task requires finding precise boundaries for many brief actions, giving a direct test of how the agent adapts its search.</p>
+        <p>Evolved skills raise CrossVid accuracy from 63.3% to <strong>65.6%</strong>, 2.7 percentage points above LensWalk, and bring PerceptionTest to <strong>33.4 mAP</strong>. Skills also transfer across datasets. The CrossVid library raises CVBench accuracy from 76.4% to 77.1%, and the MLVU library raises LongVideoBench accuracy from 75.9% to 77.8%, without further evolution on either target.</p>
+        <figure>
+          <img src="static/images/benchmark-results.png" loading="lazy" alt="Main paper table comparing VideoGeneralist with single-pass VLM, VideoARM, and LensWalk across five benchmarks.">
+          <figcaption><strong>Comparison with hand-designed video agents.</strong> All agentic methods use Claude Opus 4.8 for reasoning and Gemini 3.6 Flash as the VLM. The single-pass baseline runs Gemini 3.6 Flash directly with native frame sampling. Gray marks VideoGeneralist with only the VLM interface skill, and bold marks the best score. MLVU G-Avg uses a 0–10 scale. † denotes CrossVid-evolved skills and ‡ denotes MLVU-evolved skills.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="generations">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="generations">The gains persist as models improve</h2>
+        <p>Stronger models improve both single-pass inference and VideoGeneralist. Across the three CrossVid model pairings, VideoGeneralist with evolved skills scores <strong>61.8%, 65.6%, and 69.4%</strong>. It leads single-pass inference with the same VLM by double digits throughout, and the gap holds from the middle pairing (11.3 percentage points) to the newest (11.7).</p>
+        <p>The same skill library adds <strong>1.8–2.3 percentage points</strong> over the interface-only agent in every pairing, including 2.1 points with the newest models. The library was evolved once and reused across generations.</p>
+        <figure class="generations-figure">
+          <a class="paper-image" href="static/images/model-generations-graph.png">
+            <img src="static/images/model-generations-graph.png" loading="lazy" alt="Line graph of CrossVid accuracy across three model generations for single-pass inference and VideoGeneralist with and without evolved skills.">
+          </a>
+          <figcaption><strong>Scaling with model generations.</strong> The graph shows CrossVid accuracy for solver and VLM pairings released between November 2025 and September 2026. <em>+ VLM</em> denotes VideoGeneralist with only the VLM interface skill. <em>+ evolved skills</em> uses a single library evolved with Opus 4.8 and Gemini 3.6 Flash and reused across all three pairings. VideoGeneralist improves with each generation and stays above single-pass inference with the same VLM.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="demo">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="demo">Narrated interactive demo</h2>
+        <p>Watch the agent use observations from one query to decide which clip and time window to inspect next.</p>
+        <video controls playsinline preload="metadata" aria-labelledby="demo">
+          <source src="static/videos/demo.mp4" type="video/mp4">
+          <a href="static/videos/demo.mp4">Download the narrated demo (MP4)</a>
+        </video>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="qualitative">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="qualitative">Qualitative examples on CrossVid</h2>
+        <p>These traces show how the same interface supports two different searches. One aligns a cooking step across videos. The other follows an assembly mistake and its correction to identify the part involved.</p>
+        <figure>
+          <a class="paper-image" href="static/images/crossvid-qualitative.png">
+            <img src="static/images/crossvid-qualitative.png" loading="lazy" alt="Two CrossVid traces show how skills guide video queries for temporal localization and assembly error diagnosis.">
+          </a>
+          <figcaption><strong>Skills and observations guide video queries on CrossVid.</strong> Each run loads a task-specific skill whose steps (gold numbers) structure its queries. <strong>(a)</strong> The VLM describes the reference step in video A as dipping shrimp in batter. The solver searches video B for this action with a 0.5 fps scan, then refines its boundaries with a 3 fps query to 107–117 seconds (ground truth 106–117 seconds). <strong>(b)</strong> The solver traces the assembly error and its correction, then identifies the turntable top with a follow-up query on 40–55 seconds. Times are relative to each clip. The text is condensed from the recorded runs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section band has-text-centered" aria-label="Read the paper">
+      <div class="container is-max-desktop">
+        <p>For the full method, experimental setup, and additional results, read the paper.</p>
+        <div class="buttons is-centered">
+          <a class="button is-dark is-rounded" href="static/pdfs/paper.pdf">
+            <span class="icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+            <span>Read the paper</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer has-text-centered">
+    <p>Project page layout adapted from the Nerfies template.<br>
+      <a href="https://nerfies.github.io/">Nerfies</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </p>
+  </footer>
+</body>
+</html>
