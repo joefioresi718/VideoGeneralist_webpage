@@ -1,7 +1,15 @@
-# VideoGeneralist
+# VideoGeneralist: Coding Agents Are Strong Video Reasoners
 
-Local project-page draft for **VideoGeneralist: Coding Agents Are Strong Video Reasoners**.
+This directory contains the project-page source for **VideoGeneralist: Coding Agents Are Strong Video Reasoners**.
 
-Open `index.html` in a browser. The page is self-contained and can be served by any static host. It includes the paper PDF, the manuscript abstract, a cropped benchmark table, manuscript figures, and the narrated demo. The raw benchmark archives and private implementation repository remain in their source locations.
+Project page: <https://joefioresi718.github.io/VideoGeneralist_webpage/>
 
-The layout follows the existing project pages and is adapted from the [Nerfies template](https://nerfies.github.io/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+## Citation
+
+```bibtex
+Coming soon...
+```
+
+## Website template
+
+This website is based on the [Nerfies website](https://nerfies.github.io/), which is licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
